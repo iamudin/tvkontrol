@@ -1,0 +1,11 @@
+{
+  "comment": "ATURAN AWAL UNTUK UJI COBA SAJA. Ganti dengan Authentication sebelum dipakai serius.",
+  "rules": {
+    "devices": {
+      "$tvId": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}

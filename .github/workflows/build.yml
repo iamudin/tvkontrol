@@ -1,0 +1,66 @@
+name: Build APKs
+
+# Jalan otomatis saat push ke main, dan bisa dijalankan manual lewat tombol
+# "Run workflow" di tab Actions.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      # OPSIONAL: kalau Anda menaruh google-services.json asli sebagai secret
+      # (base64), file placeholder akan ditimpa di sini. Kalau secret kosong,
+      # build tetap jalan memakai placeholder yang sudah ada di repo.
+      #   Buat secret di: Settings -> Secrets and variables -> Actions
+      #   GOOGLE_SERVICES_TV     = base64 dari google-services.json milik tv-app
+      #   GOOGLE_SERVICES_PHONE  = base64 dari google-services.json milik phone-app
+      #   (bikin base64:  base64 -w0 google-services.json )
+      - name: Inject google-services.json (opsional, dari secrets)
+        env:
+          GS_TV: ${{ secrets.GOOGLE_SERVICES_TV }}
+          GS_PHONE: ${{ secrets.GOOGLE_SERVICES_PHONE }}
+        run: |
+          if [ -n "$GS_TV" ]; then
+            echo "$GS_TV" | base64 -d > tv-app/google-services.json
+            echo "tv-app/google-services.json diganti dari secret."
+          fi
+          if [ -n "$GS_PHONE" ]; then
+            echo "$GS_PHONE" | base64 -d > phone-app/google-services.json
+            echo "phone-app/google-services.json diganti dari secret."
+          fi
+
+      - name: Build debug APKs
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK TV
+        uses: actions/upload-artifact@v4
+        with:
+          name: tvguard-tv-debug
+          path: tv-app/build/outputs/apk/debug/*.apk
+
+      - name: Upload APK HP
+        uses: actions/upload-artifact@v4
+        with:
+          name: tvguard-phone-debug
+          path: phone-app/build/outputs/apk/debug/*.apk
