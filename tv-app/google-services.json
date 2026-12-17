@@ -1,14 +1,13 @@
 {
   "project_info": {
-    "project_number": "000000000000",
-    "project_id": "tvguard-placeholder",
-    "storage_bucket": "tvguard-placeholder.appspot.com",
-    "firebase_url": "https://tvguard-placeholder-default-rtdb.firebaseio.com"
+    "project_number": "333146842990",
+    "project_id": "tvguard-c7efe",
+    "storage_bucket": "tvguard-c7efe.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:000000000000:android:1111111111111111111111",
+        "mobilesdk_app_id": "1:333146842990:android:e5c520aab9558de152037f",
         "android_client_info": {
           "package_name": "id.web.gov.tvguard.tv"
         }
@@ -16,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDUMMY-PLACEHOLDER-KEY-TV-0000000000"
+          "current_key": "AIzaSyBgbaox6db7U9yQOSNS33K9zHsRpc2KQIA"
         }
       ],
       "services": {
