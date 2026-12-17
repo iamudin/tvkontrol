@@ -23,6 +23,11 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Jangan pasang paket default "tools" (sudah dihapus Google dan bikin
+          # sdkmanager gagal). SDK di runner GitHub sudah menyediakan
+          # platform-tools, platform, dan build-tools yang dibutuhkan.
+          packages: ''
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
